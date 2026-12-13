@@ -3,45 +3,45 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Radio Minuit</title><style>
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#201a16;color:#f3e6cc;font:14px Helvetica,Arial,sans-serif}
+html,body{margin:0;min-height:100%;background:#0e2040;color:#f1f6fd;font:14px Helvetica,Arial,sans-serif}
 body{padding:6px}
 [hidden]{display:none!important}
 .cabinet{
   display:block;max-width:410px;margin:auto;padding:10px;
-  border:1px solid #80614a;border-radius:10px;background:#3e2921;
-  background:-webkit-repeating-linear-gradient(5deg,#3e2921,#402a21 3px,#462d23 4px,#3b271f 8px);
-  -webkit-box-shadow:inset 0 0 10px #241a15,0 3px 8px #14100e;
-  box-shadow:inset 0 0 10px #241a15,0 3px 8px #14100e;
+  border:1px solid #7694b4;border-radius:10px;background:#203b62;
+  background:-webkit-repeating-linear-gradient(5deg,#203b62,#243f66 3px,#2b4a74 4px,#1d355b 8px);
+  -webkit-box-shadow:inset 0 0 10px #132847,0 3px 8px #09172d;
+  box-shadow:inset 0 0 10px #132847,0 3px 8px #09172d;
 }
-header{margin:0 0 8px;color:#e8d2ab;line-height:27px;text-shadow:0 1px #251710}
+header{margin:0 0 8px;color:#f1f6ff;line-height:27px;text-shadow:0 1px #152743}
 .brand{font:bold 17px Georgia,serif;letter-spacing:2px}
-.mark{float:right;color:#ddc29c;font:11px/27px Menlo,monospace;letter-spacing:1px}
-.lamp{display:inline-block;width:8px;height:8px;margin:0 8px 2px 2px;border-radius:50%;background:#50352a;border:1px solid #b29776}
-.lamp.on{background:#f9bb60;box-shadow:0 0 8px #efab43}
+.mark{float:right;color:#cedef1;font:11px/27px Menlo,monospace;letter-spacing:1px}
+.lamp{display:inline-block;width:8px;height:8px;margin:0 8px 2px 2px;border-radius:50%;background:#334f71;border:1px solid #a7bedc}
+.lamp.on{background:#d6efff;box-shadow:0 0 8px #83bdf8}
 .display{
-  border:2px solid #a9885e;border-radius:5px;padding:9px 11px 8px;
-  background:#1e2119;background:-webkit-linear-gradient(top,#1c1e17,#2c2d20);
-  color:#f7d492;-webkit-box-shadow:inset 0 2px 8px #0d110b,0 1px #1d160f;
-  box-shadow:inset 0 2px 8px #0d110b,0 1px #1d160f;
+  border:2px solid #adc6df;border-radius:5px;padding:9px 11px 8px;
+  background:#081b34;background:-webkit-linear-gradient(top,#08172c,#153260);
+  color:#ebf7ff;-webkit-box-shadow:inset 0 2px 8px #030f20,0 1px #12233a;
+  box-shadow:inset 0 2px 8px #030f20,0 1px #12233a;
 }
-.displaytop{overflow:hidden;color:#e2c498;font:bold 10px Menlo,monospace;letter-spacing:1px}
+.displaytop{overflow:hidden;color:#bad5ef;font:bold 10px Menlo,monospace;letter-spacing:1px}
 .displaytop span+span{float:right}
-#dial{margin:5px 0 7px;font:bold 34px/1 Menlo,monospace;text-shadow:0 1px 6px #946c33;white-space:nowrap}
+#dial{margin:5px 0 7px;font:bold 34px/1 Menlo,monospace;text-shadow:0 1px 6px #6fa8dd;white-space:nowrap}
 #dial small{font-size:12px}
-.meter{height:6px;background:#594932;border-radius:1px;margin-bottom:6px;overflow:hidden}
-#meter{height:6px;width:0%;background:#ebbc72}
-label{display:block;margin:7px 0 0;font:bold 10px Helvetica,Arial,sans-serif;letter-spacing:1px;color:#f1dfc3}
-button,select,input{color:#30231b;font:16px Helvetica,Arial,sans-serif;margin:0}
+.meter{height:6px;background:#305884;border-radius:1px;margin-bottom:6px;overflow:hidden}
+#meter{height:6px;width:0%;background:#c8e6ff}
+label{display:block;margin:7px 0 0;font:bold 10px Helvetica,Arial,sans-serif;letter-spacing:1px;color:#e9f2ff}
+button,select,input{color:#10294a;font:16px Helvetica,Arial,sans-serif;margin:0}
 button,select,input[type=text]{
-  height:44px;border:1px solid #987d58;border-radius:5px;background:#ebd5b1;
-  background:-webkit-linear-gradient(top,#f4e7cf,#d9bc91);
-  box-shadow:inset 0 1px #fff0d7,0 1px 2px #251912;
+  height:44px;border:1px solid #6f91b7;border-radius:5px;background:#e6eef8;
+  background:-webkit-linear-gradient(top,#f7fbff,#bacde4);
+  box-shadow:inset 0 1px #ffffff,0 1px 2px #152b4b;
 }
 button{padding:0 10px;font-weight:bold;cursor:pointer}
-button:active{background:#c9a67b}
-:focus{outline:2px solid #f2c984;outline-offset:1px}
+button:active{background:#90b4dd}
+:focus{outline:2px solid #abd5ff;outline-offset:1px}
 select,input[type=text]{margin-top:3px;width:100%;padding:0 8px}
-input[type=text]{background:#f7ead3}
+input[type=text]{background:#f5f9ff}
 .row{display:table;table-layout:fixed;width:100%}
 .tune{margin-top:8px}
 .tune>button,.tune>form{display:table-cell;vertical-align:middle}
@@ -53,11 +53,26 @@ input[type=text]{background:#f7ead3}
 .dual>label+label{padding-right:0;padding-left:3px}
 .action{margin-top:8px}
 .action>button,.action>label{display:table-cell;vertical-align:middle}
-.action>button{width:145px;background:#d6af76;background:-webkit-linear-gradient(top,#eacc9b,#c39b64);font-size:13px}
+.action>button{width:145px;background:#9bc5ee;background:-webkit-linear-gradient(top,#e2f2ff,#8eb5df);font-size:13px}
 .action>label{padding-left:12px}
-.action input{width:100%;display:block;margin:4px 0 0;accent-color:#d9b17b}
-#status{min-height:30px;margin:8px 0 0;color:#f6e8d1;line-height:1.25}
+.action input{width:100%;display:block;margin:4px 0 0;accent-color:#bad9f9}
+#status{min-height:30px;margin:8px 0 0;color:#e0edff;line-height:1.25}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+.waterfall{margin-top:6px;border:1px solid #779bc2;border-radius:4px;background:#0a1e39;padding:4px 5px}
+#cascade{display:block;width:100%;height:61px;background:#0a1e39}
+#cascadeStatus{color:#c5daee;font:10px/16px Menlo,monospace}
+.discovery{border-top:1px solid #7892ae;margin-top:9px;padding-top:6px}
+.discovery h2{font: bold 18px Georgia,serif;margin:0}
+.discovery-actions{margin-top:6px}
+.discovery-actions button{display:table-cell;width:50%;font-size:12px}
+#discoverStatus{font-size:13px;margin:8px 0}
+#stationList{list-style:none;margin:0;padding:0}
+#stationList li{border-top:1px solid #7892ae;padding:7px 0;font-size:13px;overflow-wrap:break-word;word-wrap:break-word}
+#stationList button{height:35px;font-size:13px;margin-right:8px}
+#stationList a{color:#e4f4ff;margin-right:8px}
+#stationList p{margin:3px 0 6px}
+input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;background:#f5f9ff;border:1px solid #6f91b7;border-radius:5px}
 </style></head>
 <body><main class="cabinet" role="main">
 <header><span class="lamp" id="lamp"></span><span class="brand">RADIO MINUIT</span><span class="mark">RX–06</span></header>
@@ -72,7 +87,6 @@ input[type=text]{background:#f7ead3}
 <label>MODE<select id="mode"><option value="am">AM</option><option value="usb">USB</option><option value="lsb">LSB</option><option value="cw">CW</option></select></label>
 <label>PAS<select id="step"><option value="0.1">0,1 kHz</option><option value="1" selected>1 kHz</option><option value="5">5 kHz</option><option value="10">10 kHz</option><option value="100">100 kHz</option></select></label>
 </div>
-<label>PRÉSÉLECTION<select id="preset"><option value="">Choisir une bande…</option><option value="999,am">999 kHz • Ondes moyennes</option><option value="6070,am">6070 kHz • 49 m</option><option value="9570,am">9570 kHz • 31 m</option><option value="14200,usb">14200 kHz • Radioamateurs 20 m</option><option value="7100,lsb">7100 kHz • Radioamateurs 40 m</option></select></label>
 <label>RÉCEPTEUR KIWI<select id="receiver">
 <option value="http://fenuradio-kiwi2.ddns.net:8074">Suisse • Kefikon</option>
 <option value="http://kiwisdr.k1ra.us:8073">États-Unis • Warrenton</option>
@@ -82,8 +96,17 @@ input[type=text]{background:#f7ead3}
 <option value="custom">Adresse perso…</option></select></label>
 <label id="customRow" hidden>ADRESSE KIWI PUBLIQUE<input id="custom" type="text" placeholder="hôte:8073" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
 <div class="row action"><button id="play" type="button">▶ ÉCOUTER</button><label for="volume">VOLUME <input id="volume" type="range" min="0" max="100" value="65"></label></div>
+<div class="waterfall"><canvas id="cascade" width="256" height="73" aria-label="Cascade des signaux autour de la fréquence"></canvas><div id="cascadeStatus">Cascade à l’écoute</div></div>
 <p id="status" role="status" aria-live="polite">Prêt. Appuie sur Écouter.</p>
 
+<label>PRÉSÉLECTION<select id="preset"><option value="">Choisir une bande…</option><option value="999,am">999 kHz • Ondes moyennes</option><option value="6070,am">6070 kHz • 49 m</option><option value="9570,am">9570 kHz • 31 m</option><option value="14200,usb">14200 kHz • Radioamateurs 20 m</option><option value="7100,lsb">7100 kHz • Radioamateurs 40 m</option></select></label>
+<section class="discovery">
+<h2>Stations</h2>
+<label>SERVEUR DE RECHERCHE<input id="discoverServer" type="text" placeholder="https://…" autocapitalize="off" autocorrect="off"></label>
+<label>CODE DU SERVEUR<input id="discoverToken" type="password" autocomplete="off"></label>
+<div class="row dual discovery-actions"><button id="findStations" type="button">Chercher sur le Web</button><button id="findSpots" type="button">Balises WSPR</button></div>
+<p id="discoverStatus" role="status"></p><ul id="stationList"></ul>
+</section>
 </main><script>
 /* Radio Minuit – standalone KiwiSDR audio client. ES5 for iOS 6. */
 (function(root){
@@ -184,7 +207,7 @@ input[type=text]{background:#f7ead3}
   'use strict';
   if (location.protocol !== 'file:' || location.hash !== '#ios') return;
 
-  var queue = [], nextId = 0, wakeup = 0, current = null, pending = false;
+  var queue = [], nextId = 0, wakeup = 0, sockets = {}, pending = false;
   var bridge = document.createElement('iframe');
   bridge.hidden = true;
   document.body.appendChild(bridge);
@@ -206,7 +229,7 @@ input[type=text]{background:#f7ead3}
       return JSON.stringify(batch);
     },
     event: function (event) {
-      var socket = current;
+      var socket = sockets[event.id];
       if (!socket || event.id !== socket.id) return;
       if (event.type === 'open') socket.readyState = 1;
       if (event.type === 'error' || event.type === 'close') socket.readyState = 3;
@@ -222,16 +245,115 @@ input[type=text]{background:#f7ead3}
         volume: function (volume) { command(this.id, 'volume', volume); },
         close: function () {
           this.readyState = 3;
-          if (current === this) current = null;
+          delete sockets[this.id];
           command(this.id, 'close', null);
         }
       };
-      current = socket;
+      sockets[socket.id] = socket;
       command(socket.id, 'open', url);
       return socket;
     }
   };
 }());
+</script><script>
+/* KiwiSDR waterfall, a second stream paired to SND by the same timestamp. */
+(function (root) {
+  'use strict';
+  function Spectrum(canvas, status, createSocket) {
+    var ctx = canvas.getContext('2d'), width = canvas.width, height = canvas.height;
+    var line = ctx.createImageData(width, 1), socket, keep, deadline;
+    var frequency, ready, bandwidth;
+    var zoom = 5;
+    function clear() { ctx.clearRect(0, 0, width, height); }
+    function send(text) { if (socket && socket.readyState === 1) socket.send(text); }
+    function setZoom() {
+      var half = bandwidth / Math.pow(2, zoom + 1);
+      var center = Math.max(half, Math.min(bandwidth - half, frequency));
+      send('SET zoom=' + zoom + ' cf=' + center.toFixed(2));
+    }
+    function finish(text) {
+      var old = socket;
+      socket = null;
+      clearInterval(keep);
+      clearTimeout(deadline);
+      if (old) { old.onopen = old.onmessage = old.onrow = old.onclose = old.onerror = null; old.close(); }
+      status.textContent = text;
+    }
+    function row(bytes, offset) {
+      if (bytes.length - offset !== 1024) return;
+      clearTimeout(deadline);
+      ctx.drawImage(canvas, 0, 0, width, height - 1, 0, 1, width, height - 1);
+      for (var i = 0; i < width; i++) {
+        var start = Math.floor(i * 1024 / width), end = Math.floor((i + 1) * 1024 / width);
+        var peak = 0;
+        for (var j = start; j < end; j++) peak = Math.max(peak, bytes[offset + j]);
+        var t = Math.max(0, Math.min(1, (peak - 105) / 95));
+        line.data[i * 4] = Math.round(8 + 237 * Math.pow(t, 2.6));
+        line.data[i * 4 + 1] = Math.round(22 + 231 * Math.pow(t, 1.45));
+        line.data[i * 4 + 2] = Math.round(46 + 209 * Math.sqrt(t));
+        line.data[i * 4 + 3] = 255;
+      }
+      ctx.putImageData(line, 0, 0);
+      status.textContent = 'Cascade Kiwi · ' + Math.round(bandwidth / Math.pow(2, zoom)) + ' kHz';
+    }
+    function message(text) {
+      if (/\b(?:too_busy|badp=[1-9]|down|redirect)/.test(text)) {
+        finish('Cascade indisponible sur ce Kiwi.');
+        return;
+      }
+      var bw = text.match(/\bbandwidth=(\d+)/);
+      if (bw && Number(bw[1]) >= 1000) bandwidth = Number(bw[1]) / 1000;
+      if (!ready && /\bwf_setup(?:=|\s|$)/.test(text)) {
+        ready = true;
+        send('SET wf_comp=0');
+        setZoom();
+        send('SET maxdb=-10 mindb=-110');
+        send('SET wf_speed=1');
+        send('SET wf_interp=13');
+        send('SET keepalive');
+      }
+    }
+    this.tune = function (khz) {
+      if (khz !== frequency) {
+        frequency = khz;
+        if (ready && socket) { clear(); setZoom(); }
+      }
+    };
+    this.stop = function () { finish('Cascade arrêtée'); clear(); };
+    this.start = function (base, timestamp, khz) {
+      this.stop();
+      frequency = khz;
+      bandwidth = 30000;
+      ready = false;
+      status.textContent = 'Connexion de la cascade…';
+      try { socket = createSocket(base + '/' + timestamp + '/W/F'); }
+      catch (error) { finish('Cascade indisponible.'); return; }
+      socket.onopen = function () {
+        send('SET auth t=kiwi p=');
+        keep = setInterval(function () { send('SET keepalive'); }, 5000);
+      };
+      socket.onmessage = function (event) {
+        if (typeof event.data === 'string') { message(event.data); return; }
+        var bytes = new Uint8Array(event.data);
+        var tag = String.fromCharCode(bytes[0], bytes[1], bytes[2]);
+        if (tag === 'W/F') row(bytes, 16);
+        if (tag === 'MSG') {
+          var text = '';
+          for (var i = 3; i < bytes.length; i++) text += String.fromCharCode(bytes[i]);
+          message(text);
+        }
+      };
+      socket.onrow = function (event) {
+        var data = event.data, bytes = new Uint8Array(data.length / 2);
+        for (var i = 0; i < bytes.length; i++) bytes[i] = parseInt(data.substr(i * 2, 2), 16);
+        row(bytes, 0);
+      };
+      socket.onclose = socket.onerror = function () { finish('Cascade indisponible sur ce Kiwi.'); };
+      deadline = setTimeout(function () { finish('Aucune trame de cascade reçue.'); }, 12000);
+    };
+  }
+  root.RadioSpectrum = Spectrum;
+}(this));
 </script><script>
 (function(){
   'use strict';
@@ -242,6 +364,11 @@ input[type=text]{background:#f7ead3}
   var dial=el('dial'), freq=el('freq'), mode=el('mode'), receiver=el('receiver');
   var custom=el('custom'), button=el('play'), mixer=new Kiwi.Mixer();
   var native=window.RadioMinuitNative;
+  function makeSocket(endpoint){
+    if(native)return native.socket(endpoint);
+    var connection=new WebSocket(endpoint);connection.binaryType='arraybuffer';return connection;
+  }
+  var spectrum=window.RadioSpectrum && new RadioSpectrum(el('cascade'),el('cascadeStatus'),makeSocket);
   var hz=Kiwi.frequency(recalled('frequency'))||6070, rate=12000;
   var ac=null, player=null, gain=null, wake=null, socket=null, session=null, timeout=null, watchdog=null, last=0, lastPacket=0;
   function allowed(select,value){
@@ -262,6 +389,7 @@ input[type=text]{background:#f7ead3}
     if(n===null){say('Saisis une fréquence entre 0,1 et 30 000 kHz, ex. 6,07 MHz.');return false;}
     hz=n;show();remember('frequency',hz);remember('mode',mode.value);
     if(session)session.adjust(hz,mode.value);
+    if(spectrum)spectrum.tune(hz);
     if(document.activeElement===freq)freq.blur();
     return true;
   }
@@ -287,6 +415,7 @@ input[type=text]{background:#f7ead3}
   function stop(why){
     var old=socket;socket=null;session=null;clearInterval(wake);clearTimeout(timeout);clearInterval(watchdog);
     if(old){old.onopen=old.onmessage=old.onaudio=old.onerror=old.onclose=null;try{old.close();}catch(e){}}
+    if(spectrum)spectrum.stop();
     mixer.reset();el('lamp').className='lamp';el('signal').textContent='— dBm';el('meter').style.width='0%';button.textContent='▶ ÉCOUTER';
     if(why)say(why);
   }
@@ -297,12 +426,10 @@ input[type=text]{background:#f7ead3}
     if(!url){say('Entre une adresse Kiwi valide, avec son port.');return;}
     if(!native&&!window.WebSocket){say('WebSocket indisponible sur cet appareil.');return;}
     try{if(!native)engine();}catch(e){say('Lecture audio non prise en charge.');return;}
-    var ws;
+    var ws,timestamp=new Date().getTime();
     try{
-      var endpoint=url+'/'+new Date().getTime()+'/SND';
-      ws=native?native.socket(endpoint):new WebSocket(endpoint);
-      if(!native)ws.binaryType='arraybuffer';
-      else ws.volume(Number(el('volume').value)/100);
+      ws=makeSocket(url+'/'+timestamp+'/SND');
+      if(native)ws.volume(Number(el('volume').value)/100);
     }
     catch(e){say('Connexion impossible. Vérifie l’adresse ou choisis un autre Kiwi.');return;}
     socket=ws;lastPacket=0;last=0;button.textContent='■ STOP';say('Connexion au récepteur…');
@@ -315,7 +442,7 @@ input[type=text]{background:#f7ead3}
         if(socket!==ws)return;
         if(!native)mixer.write(p.samples);
         var now=new Date().getTime();
-        if(!lastPacket){clearTimeout(timeout);el('lamp').className='lamp on';say('En direct.');}
+        if(!lastPacket){if(spectrum)spectrum.start(url,timestamp,hz);clearTimeout(timeout);el('lamp').className='lamp on';say('En direct.');}
         lastPacket=now;
         if(now-last>=160){el('signal').textContent=Math.round(p.rssi)+' dBm';el('meter').style.width=Math.min(100,Math.max(0,(p.rssi+120)*1.2))+'%';last=now;}
       }
@@ -345,6 +472,102 @@ input[type=text]{background:#f7ead3}
   button.onclick=connect;
   window.addEventListener('pagehide',function(){stop();},false);
   window.RadioMinuitStop=function(){stop('Écoute arrêtée.');};
+  window.RadioMinuitTune=setFrequency;
   show();
+}());
+</script><script>
+(function () {
+  'use strict';
+  var server = document.getElementById('discoverServer');
+  var token = document.getElementById('discoverToken');
+  var status = document.getElementById('discoverStatus');
+  var list = document.getElementById('stationList');
+  var pending;
+  try { server.value = localStorage.getItem('radio-discovery') || ''; } catch (error) {}
+
+  function append(parent, tag, text) {
+    var node = document.createElement(tag);
+    node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+  function link(parent, label, url) {
+    append(parent, 'a', label).href = url;
+  }
+  function display(row, kind) {
+    var khz = Kiwi.frequency(row.khz);
+    if (khz === null) return;
+    var item = append(list, 'li', '');
+    append(item, 'strong', String(row.name || 'Station') + ' · ' + row.khz + ' kHz');
+    append(item, 'p', row.detail || '');
+    var tune = append(item, 'button', 'Accorder');
+    tune.type = 'button';
+    tune.onclick = function () {
+      var mode = document.getElementById('mode');
+      if (/^(am|usb|lsb|cw)$/.test(row.mode)) mode.value = row.mode;
+      window.RadioMinuitTune(kind === 'wspr' ? Math.max(0.1, khz - 1.5) : khz);
+    };
+    if (/^https:\/\//i.test(row.source || '')) link(item, 'Source', row.source);
+    if (typeof row.lat === 'number' && Math.abs(row.lat) <= 90 &&
+        typeof row.lon === 'number' && Math.abs(row.lon) <= 180) {
+      link(item, kind === 'wspr' ? 'Locator sur Maps' : 'Émetteur sur Maps',
+        'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(row.lat + ',' + row.lon));
+    }
+  }
+  function wsprQuery(frequency) {
+    var low = Math.max(0, Math.floor((frequency - 500) * 1000));
+    var high = Math.floor((frequency + 500) * 1000);
+    return 'SELECT tx_sign,tx_loc,tx_lat,tx_lon,frequency,time,rx_sign,snr FROM wspr.rx ' +
+      'WHERE time>=now()-INTERVAL 30 MINUTE AND frequency BETWEEN ' + low + ' AND ' + high +
+      ' ORDER BY time DESC LIMIT 1 BY tx_sign LIMIT 12 FORMAT JSON';
+  }
+  function spotRecord(spot) {
+    return {name:spot.tx_sign, khz:Number(spot.frequency)/1000, mode:'usb', source:'https://wspr.live/',
+      detail:'Reçue à ' + spot.time + ' UTC par ' + spot.rx_sign + ' (' + spot.snr +
+        ' dB). Locator : ' + (spot.tx_loc || 'inconnu') + '.',
+      lat:spot.tx_loc ? spot.tx_lat : null, lon:spot.tx_loc ? spot.tx_lon : null};
+  }
+  function search(kind) {
+    var base = server.value.replace(/^\s+|\s+$/g, '').replace(/\/+$/, '');
+    var direct = kind === 'wspr' && !base;
+    if (!direct && !/^https?:\/\/[a-z0-9.-]+(?::\d{1,5})?(?:\/[a-z0-9_/-]*)?$/i.test(base)) {
+      status.textContent = 'Entre l’adresse de ton serveur de recherche.';
+      return;
+    }
+    var frequency = Kiwi.frequency(document.getElementById('freq').value);
+    if (frequency === null) { status.textContent = 'Entre une fréquence valide.'; return; }
+    try { localStorage.setItem('radio-discovery', base); } catch (error) {}
+    if (pending) pending.abort();
+    list.innerHTML = '';
+    status.textContent = kind === 'wspr' ? 'Recherche des réceptions WSPR…' : 'Recherche des horaires publiés…';
+    var request = pending = new XMLHttpRequest();
+    var url = direct ? 'https://db1.wspr.live/?' + 'query=' + encodeURIComponent(wsprQuery(frequency)) :
+      base + '/api/discover?kind=' + kind + '&freq=' + frequency;
+    request.open('GET', url, true);
+    request.timeout = 55000;
+    if (!direct && token.value) request.setRequestHeader('X-Radio-Token', token.value);
+    request.onload = function () {
+      if (pending !== request) return;
+      try {
+        var response = JSON.parse(request.responseText);
+        if (response.error) { status.textContent = response.error; return; }
+        var rows = direct ? response.data.map(spotRecord) : response.stations;
+        for (var i = 0; i < rows.length; i++) display(rows[i], kind);
+        status.textContent = list.children.length ?
+          (kind === 'wspr' ? 'Balises signalées dans les 30 dernières minutes.' : 'Correspondances possibles d’après les sources.') :
+          'Aucun résultat proche de cette fréquence.';
+      } catch (error) {
+        status.textContent = 'Réponse du serveur illisible.';
+      }
+    };
+    request.onerror = request.ontimeout = function () {
+      if (pending === request) status.textContent = direct
+        ? 'WSPR.live injoignable. Essaie via ton serveur de recherche.'
+        : 'Serveur de recherche injoignable.';
+    };
+    request.send();
+  }
+  document.getElementById('findStations').onclick = function () { search('web'); };
+  document.getElementById('findSpots').onclick = function () { search('wspr'); };
 }());
 </script></body></html>

@@ -2,19 +2,19 @@ Origin: Radio Minuit
 Label: Radio Minuit
 Suite: stable
 Codename: stable
-Version: 0.2
+Version: 0.3
 Architectures: iphoneos-arm
 Description: Radio Minuit for iOS 6
-Date: Sun, 13 Dec 2026 22:01:43 GMT
+Date: Sun, 13 Dec 2026 22:24:49 GMT
 MD5Sum:
- b82bc64a90c51214f2423b768b78ad4e 447 Packages
- 727ceed5f84a326815be45ddeec38f27 326 Packages.gz
- d6b2a92bab65fe3d9527def11dca02e8 358 Packages.bz2
+ 91abb90417a0e36f54d275d371ea72e0 467 Packages
+ 4d41cd51637490cb21945a9af4f9f407 340 Packages.gz
+ 71990200f1045f94e65f05e3a390254b 377 Packages.bz2
 SHA1:
- b5796c2e582da2a3ebaa3a8e0413a1f7d5e3e2e8 447 Packages
- 382212a7048fdcb48baad0d637810707986786d7 326 Packages.gz
- 18d5c94d5950b3c58e4807937d426a4fd2bdbbb3 358 Packages.bz2
+ d979f71a26eacc5c559bc6189cdc65cfc24092b1 467 Packages
+ f78af686ce32cf88d74ae3b2025ab5fd53a353af 340 Packages.gz
+ 7ec538098ed230dfa8c9a77b8e260a013b6718a1 377 Packages.bz2
 SHA256:
- b66fdb34545ed5bc764140b2e187a1869080da4f476b7fe02e1ed13eb9fa8891 447 Packages
- 1bd0ba8e63290f9e3fa28acc3a7170cc4bf21da8bc26bcd46a7099651c318084 326 Packages.gz
- 808677f7e84cc0399b1b2051e1dd64432313fc64eba0a72bde44d727efba5eff 358 Packages.bz2
+ 7fad68a93859cf29f519b55a7ecaea4f053db1df0f305d5352585208a01c6fb5 467 Packages
+ 7bc17e8fe710803adf8d31d2bf33f29eaa2ea55f5b9aed13e4611f720f5e101c 340 Packages.gz
+ 4c314643937a0a2bd6d7afa416bb11960baa8d8fef191dd696e0308a911dca2d 377 Packages.bz2

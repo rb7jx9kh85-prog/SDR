@@ -9,9 +9,9 @@ Un tuner rétro pour écouter les récepteurs **KiwiSDR publics**, avec une cibl
 3. Tape par exemple `6070` ou `6,07 MHz`, puis **OK**. Les boutons **− / +** déplacent la fréquence selon le pas choisi. **AM** pour la radiodiffusion, **USB/LSB** pour la phonie en bande latérale, **CW** pour la télégraphie.
 4. **Adresse perso** accepte la base d'un Kiwi public, par exemple `http://hote:8073` ou `hote:8073`. N'y colle pas de mot de passe.
 
-Le cadran ambré affiche le signal réellement reçu (dBm), pas un spectre simulé. Le flux audio, le mode et l'accord utilisent le WebSocket KiwiSDR. L'accord ne rouvre pas la connexion. Les cinq adresses intégrées répondent ou non selon la capacité et la disponibilité du moment. La propagation décide si une station est audible à une fréquence donnée.
+Le cadran bleu affiche le signal réellement reçu (dBm), pas un spectre simulé. Le flux audio, le mode et l'accord utilisent le WebSocket KiwiSDR. L'accord ne rouvre pas la connexion. Les cinq adresses intégrées répondent ou non selon la capacité et la disponibilité du moment. La propagation décide si une station est audible à une fréquence donnée.
 
-**Périmètre :** 0,1–30 000 kHz en réception, audio mono, écoute au premier plan. Pas de waterfall dans cette version, pas de bande FM 88–108 MHz, ni du DAB, ni d'autres protocoles (OpenWebRX, WebSDR Twente, RTL-TCP). Audio PCM non compressé : environ 85 Mo/heure pour un flux à 12 kHz, hors surcoût réseau. Wi-Fi conseillé. Les serveurs publics voient l'adresse IP du client ; les connexions WS non chiffrées ne transportent aucun identifiant personnel envoyé par l'app.
+**Périmètre :** 0,1–30 000 kHz en réception, audio mono, écoute au premier plan. La cascade utilise le canal W/F du même Kiwi. Pas de bande FM 88–108 MHz, ni du DAB, ni d'autres protocoles (OpenWebRX, WebSDR Twente, RTL-TCP). Audio PCM non compressé : environ 85 Mo/heure pour un flux à 12 kHz, hors surcoût réseau. Wi-Fi conseillé. Les serveurs publics voient l'adresse IP du client ; les connexions WS non chiffrées ne transportent aucun identifiant personnel envoyé par l'app.
 
 ## Essai sur Mac ou PC
 
@@ -42,3 +42,13 @@ Node.js 22+ est nécessaire pour les scripts WebSocket. Le test Chromium utilise
 Lors de cette livraison, les essais locaux et la compilation ont abouti. Le proxy du Cloud a renvoyé HTTP 403 lors de l’ouverture WebSocket vers les Kiwi publics. Aucune réception publique ni lecture sur iPhone 4S n’a donc été validée. Sur l’appareil, vérifier le son sur deux récepteurs, l’accord 6070 → 9570 kHz sur la même session et le retour à l’arrêt après STOP.
 
 [Client officiel KiwiSDR](https://github.com/jks-prv/kiwiclient) · [Annuaire public KiwiSDR](https://rx.kiwisdr.com/)
+
+
+## Stations, observations en direct et carte
+
+- **Balises WSPR** consulte WSPR.live par défaut et montre les signaux reçus par des stations distantes dans les 30 dernières minutes, à ±500 kHz. Sur un appareil dont le TLS bloque l’accès direct, indique l’adresse de ton serveur de recherche pour passer par lui. L’accord se fait 1,5 kHz sous la fréquence WSPR en USB pour placer le signal dans la bande audio. Maps ouvre le locator déclaré, dont la précision dépend du nombre de caractères.
+- **Chercher sur le Web** nécessite le serveur Python fourni et une clé OpenAI. Les résultats sont des correspondances sourcées. Le lien Maps apparaît lorsqu’une source localise le site émetteur. La fréquence reçue ne permet pas à elle seule d’identifier l’émetteur.
+
+Lance `python3 server/discovery.py` après avoir configuré `OPENAI_API_KEY` dans l’environnement du serveur. Par défaut, il écoute uniquement sur `127.0.0.1:8765`. Pour le rendre accessible depuis le 4S sur ton réseau, configure `RADIO_DISCOVERY_BIND=0.0.0.0` et un `RADIO_DISCOVERY_TOKEN`. Renseigne l’adresse et ce code d’accès dans **Stations**. La clé OpenAI reste sur le serveur. Garde ce serveur sur ton réseau privé ou place-le derrière un service HTTPS si tu l’exposes. `OPENAI_MODEL` permet de choisir un modèle compatible avec la recherche Web.
+
+La cascade affiche uniquement des trames W/F du récepteur. Si ce canal est indisponible, l’écoute continue. Les tests locaux vérifient le rendu de ces trames et la fermeture des deux canaux au STOP. Le fonctionnement sur iOS 6 reste à vérifier sur le 4S.

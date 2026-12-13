@@ -3,7 +3,7 @@
   'use strict';
   if (location.protocol !== 'file:' || location.hash !== '#ios') return;
 
-  var queue = [], nextId = 0, wakeup = 0, current = null, pending = false;
+  var queue = [], nextId = 0, wakeup = 0, sockets = {}, pending = false;
   var bridge = document.createElement('iframe');
   bridge.hidden = true;
   document.body.appendChild(bridge);
@@ -25,7 +25,7 @@
       return JSON.stringify(batch);
     },
     event: function (event) {
-      var socket = current;
+      var socket = sockets[event.id];
       if (!socket || event.id !== socket.id) return;
       if (event.type === 'open') socket.readyState = 1;
       if (event.type === 'error' || event.type === 'close') socket.readyState = 3;
@@ -41,11 +41,11 @@
         volume: function (volume) { command(this.id, 'volume', volume); },
         close: function () {
           this.readyState = 3;
-          if (current === this) current = null;
+          delete sockets[this.id];
           command(this.id, 'close', null);
         }
       };
-      current = socket;
+      sockets[socket.id] = socket;
       command(socket.id, 'open', url);
       return socket;
     }

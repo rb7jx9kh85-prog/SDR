@@ -7,9 +7,13 @@ const {tmpdir}=require('node:os');
 const {join}=require('node:path');
 const assert=require('node:assert/strict');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
-const types={'/':'text/html','/radio.css':'text/css','/kiwi.js':'text/javascript','/ui.js':'text/javascript','/native.js':'text/javascript'};
-const commands=[];const sockets=new Set();let closed=0;
+const types={'/':'text/html','/radio.css':'text/css','/kiwi.js':'text/javascript','/ui.js':'text/javascript','/native.js':'text/javascript','/spectrum.js':'text/javascript','/discovery.js':'text/javascript'};
+const commands=[];const opened=[];const sockets=new Set();let closed=0;
 const server=http.createServer((req,res)=>{
+ if(req.url.startsWith('/api/discover?')){
+  res.setHeader('Content-Type','application/json');
+  return res.end(JSON.stringify({stations:[{name:'Station test',khz:7110,mode:'usb',lat:46.2,lon:6.1,source:'https://wspr.live/'}]}));
+ }
  const type=types[req.url];if(!type){res.writeHead(404);return res.end();}
  res.writeHead(200,{'Content-Type':type+'; charset=utf-8'});
  res.end(readFileSync(join(__dirname,'..','web',req.url==='/'?'index.html':req.url.slice(1))));
@@ -18,13 +22,18 @@ function frame(data,opcode=2){
  const b=Buffer.from(data);return Buffer.concat([b.length<126?Buffer.from([128|opcode,b.length]):Buffer.from([128|opcode,126,b.length>>8,b.length&255]),b]);
 }
 server.on('upgrade',(req,s)=>{
- if(!/^\/(?:busy\/)?\d+\/SND$/.test(req.url))return s.destroy();
+ if(!/^\/(?:busy\/)?\d+\/(SND|W\/F)$/.test(req.url))return s.destroy();
+ const waterfall=req.url.endsWith('/W/F');opened.push(req.url);
  const accept=createHash('sha1').update(req.headers['sec-websocket-key']+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
  sockets.add(s);
  s.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: '+accept+'\r\n\r\n');
  let input=Buffer.alloc(0),timer=null;
- const packet=Buffer.alloc(1034);packet.write('SND');packet.writeUInt16BE(650,8);
- for(let i=0;i<512;i++)packet.writeInt16BE(Math.round(Math.sin(i/4)*10000),10+2*i);
+ const packet=waterfall?Buffer.alloc(1040,189):Buffer.alloc(1034);
+ if(waterfall)packet.write('W/F');
+ else {
+  packet.write('SND');packet.writeUInt16BE(650,8);
+  for(let i=0;i<512;i++)packet.writeInt16BE(Math.round(Math.sin(i/4)*10000),10+2*i);
+ }
  s.on('data',d=>{
   input=Buffer.concat([input,d]);
   while(input.length>=6){
@@ -39,8 +48,8 @@ server.on('upgrade',(req,s)=>{
    if(op!==1)continue;
    const text=b.toString();commands.push(text);
    if(text.startsWith('SET auth'))s.write(frame(req.url.startsWith('/busy/')?
-    'MSG too_busy=4':'MSG audio_rate=12000 sample_rate=12000'));
-   if(text.startsWith('SET mod=')&&!timer)timer=setInterval(()=>{if(!s.destroyed)s.write(frame(packet));},42);
+    'MSG too_busy=4':waterfall?'MSG bandwidth=30000000 wf_setup=1':'MSG audio_rate=12000 sample_rate=12000'));
+   if((text.startsWith('SET mod=')||text==='SET wf_speed=1')&&!timer)timer=setInterval(()=>{if(!s.destroyed)s.write(frame(packet));},42);
   }
  });
  s.on('error',()=>{});
@@ -74,7 +83,8 @@ server.on('upgrade',(req,s)=>{
   const status=()=>js("document.getElementById('status').textContent");
   await cdp('Emulation.setDeviceMetricsOverride',{width:320,height:480,deviceScaleFactor:2,mobile:true});
   assert.equal(await js('document.documentElement.scrollWidth'),320);
-  assert.ok(await js("document.getElementById('play').getBoundingClientRect().bottom<=460"));
+  const playBottom = await js("document.getElementById('play').getBoundingClientRect().bottom");
+  assert.ok(playBottom<=460, 'Bas du bouton : '+playBottom);
   await js(`var r=document.getElementById('receiver');r.value='custom';r.onchange();
   document.getElementById('custom').value=${JSON.stringify(url+'/busy')};
   document.getElementById('play').click();`);
@@ -84,17 +94,26 @@ server.on('upgrade',(req,s)=>{
   r.selectedIndex=0;r.onchange();
   document.getElementById('play').click();`);
   await waitFor(async()=>await status()==='En direct.');
+  await waitFor(async()=>await js("document.getElementById('cascade').getContext('2d').getImageData(0,0,1,1).data[3]===255"));
+  assert.equal(opened[1].replace('/SND','/W/F'),opened[2]);
   await js(`var p=document.getElementById('preset');p.value='9570,am';p.onchange();`);
   await waitFor(()=>commands.includes('SET mod=am low_cut=-4900 high_cut=4900 freq=9570.00'));
   assert.equal(await js("document.getElementById('signal').textContent"),'-62 dBm');
   await js(`p.value='14200,usb';p.onchange();`);
   for(let i=0;i<30&&!commands.some(x=>x.endsWith('freq=14200.00'));i++)await delay(30);
   assert.ok(commands.includes('SET mod=usb low_cut=300 high_cut=2700 freq=14200.00'));
-  assert.equal(commands.filter(x=>x.startsWith('SET auth')).length,2);
+  assert.equal(commands.filter(x=>x.startsWith('SET auth')).length,3);
   assert.equal(await js("document.getElementById('dial').textContent"),'14200.00 kHz');
   assert.equal(await js("document.getElementById('play').click();document.getElementById('status').textContent"),'Écoute arrêtée.');
-  await waitFor(()=>closed===2&&sockets.size===0);
-  console.log('OK : 320 points, Kiwi complet puis changement de récepteur, S-mètre, 6070 → 9570 kHz, USB et fermeture WebSocket sur STOP.');
+  await waitFor(()=>closed===3&&sockets.size===0);
+  await js(`document.getElementById('discoverServer').value=${JSON.stringify(url)};
+  document.getElementById('findSpots').click();`);
+  await waitFor(async()=>await js("document.querySelectorAll('#stationList li').length===1"));
+  assert.equal(await js("document.querySelector('#stationList a[href*=google]').href"),
+    'https://www.google.com/maps/search/?api=1&query=46.2%2C6.1');
+  await js("document.querySelector('#stationList button').click()");
+  assert.equal(await js("document.getElementById('dial').textContent"),'7108.50 kHz');
+  console.log('OK : 320 points, Kiwi complet puis changement de récepteur, S-mètre, 6070 → 9570 kHz, USB, cascade appairée, STOP, accord d’un résultat et Google Maps.');
  }finally{
   if(debug)debug.close();if(browser)browser.kill();
   for(const s of sockets)s.destroy();server.close();

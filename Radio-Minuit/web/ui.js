@@ -7,6 +7,11 @@
   var dial=el('dial'), freq=el('freq'), mode=el('mode'), receiver=el('receiver');
   var custom=el('custom'), button=el('play'), mixer=new Kiwi.Mixer();
   var native=window.RadioMinuitNative;
+  function makeSocket(endpoint){
+    if(native)return native.socket(endpoint);
+    var connection=new WebSocket(endpoint);connection.binaryType='arraybuffer';return connection;
+  }
+  var spectrum=window.RadioSpectrum && new RadioSpectrum(el('cascade'),el('cascadeStatus'),makeSocket);
   var hz=Kiwi.frequency(recalled('frequency'))||6070, rate=12000;
   var ac=null, player=null, gain=null, wake=null, socket=null, session=null, timeout=null, watchdog=null, last=0, lastPacket=0;
   function allowed(select,value){
@@ -27,6 +32,7 @@
     if(n===null){say('Saisis une fréquence entre 0,1 et 30 000 kHz, ex. 6,07 MHz.');return false;}
     hz=n;show();remember('frequency',hz);remember('mode',mode.value);
     if(session)session.adjust(hz,mode.value);
+    if(spectrum)spectrum.tune(hz);
     if(document.activeElement===freq)freq.blur();
     return true;
   }
@@ -52,6 +58,7 @@
   function stop(why){
     var old=socket;socket=null;session=null;clearInterval(wake);clearTimeout(timeout);clearInterval(watchdog);
     if(old){old.onopen=old.onmessage=old.onaudio=old.onerror=old.onclose=null;try{old.close();}catch(e){}}
+    if(spectrum)spectrum.stop();
     mixer.reset();el('lamp').className='lamp';el('signal').textContent='— dBm';el('meter').style.width='0%';button.textContent='▶ ÉCOUTER';
     if(why)say(why);
   }
@@ -62,12 +69,10 @@
     if(!url){say('Entre une adresse Kiwi valide, avec son port.');return;}
     if(!native&&!window.WebSocket){say('WebSocket indisponible sur cet appareil.');return;}
     try{if(!native)engine();}catch(e){say('Lecture audio non prise en charge.');return;}
-    var ws;
+    var ws,timestamp=new Date().getTime();
     try{
-      var endpoint=url+'/'+new Date().getTime()+'/SND';
-      ws=native?native.socket(endpoint):new WebSocket(endpoint);
-      if(!native)ws.binaryType='arraybuffer';
-      else ws.volume(Number(el('volume').value)/100);
+      ws=makeSocket(url+'/'+timestamp+'/SND');
+      if(native)ws.volume(Number(el('volume').value)/100);
     }
     catch(e){say('Connexion impossible. Vérifie l’adresse ou choisis un autre Kiwi.');return;}
     socket=ws;lastPacket=0;last=0;button.textContent='■ STOP';say('Connexion au récepteur…');
@@ -80,7 +85,7 @@
         if(socket!==ws)return;
         if(!native)mixer.write(p.samples);
         var now=new Date().getTime();
-        if(!lastPacket){clearTimeout(timeout);el('lamp').className='lamp on';say('En direct.');}
+        if(!lastPacket){if(spectrum)spectrum.start(url,timestamp,hz);clearTimeout(timeout);el('lamp').className='lamp on';say('En direct.');}
         lastPacket=now;
         if(now-last>=160){el('signal').textContent=Math.round(p.rssi)+' dBm';el('meter').style.width=Math.min(100,Math.max(0,(p.rssi+120)*1.2))+'%';last=now;}
       }
@@ -110,5 +115,6 @@
   button.onclick=connect;
   window.addEventListener('pagehide',function(){stop();},false);
   window.RadioMinuitStop=function(){stop('Écoute arrêtée.');};
+  window.RadioMinuitTune=setFrequency;
   show();
 }());

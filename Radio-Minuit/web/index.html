@@ -15,7 +15,6 @@
 <label>MODE<select id="mode"><option value="am">AM</option><option value="usb">USB</option><option value="lsb">LSB</option><option value="cw">CW</option></select></label>
 <label>PAS<select id="step"><option value="0.1">0,1 kHz</option><option value="1" selected>1 kHz</option><option value="5">5 kHz</option><option value="10">10 kHz</option><option value="100">100 kHz</option></select></label>
 </div>
-<label>PRÉSÉLECTION<select id="preset"><option value="">Choisir une bande…</option><option value="999,am">999 kHz • Ondes moyennes</option><option value="6070,am">6070 kHz • 49 m</option><option value="9570,am">9570 kHz • 31 m</option><option value="14200,usb">14200 kHz • Radioamateurs 20 m</option><option value="7100,lsb">7100 kHz • Radioamateurs 40 m</option></select></label>
 <label>RÉCEPTEUR KIWI<select id="receiver">
 <option value="http://fenuradio-kiwi2.ddns.net:8074">Suisse • Kefikon</option>
 <option value="http://kiwisdr.k1ra.us:8073">États-Unis • Warrenton</option>
@@ -25,6 +24,15 @@
 <option value="custom">Adresse perso…</option></select></label>
 <label id="customRow" hidden>ADRESSE KIWI PUBLIQUE<input id="custom" type="text" placeholder="hôte:8073" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
 <div class="row action"><button id="play" type="button">▶ ÉCOUTER</button><label for="volume">VOLUME <input id="volume" type="range" min="0" max="100" value="65"></label></div>
+<div class="waterfall"><canvas id="cascade" width="256" height="73" aria-label="Cascade des signaux autour de la fréquence"></canvas><div id="cascadeStatus">Cascade à l’écoute</div></div>
 <p id="status" role="status" aria-live="polite">Prêt. Appuie sur Écouter.</p>
 
-</main><script src="kiwi.js"></script><script src="native.js"></script><script src="ui.js"></script></body></html>
+<label>PRÉSÉLECTION<select id="preset"><option value="">Choisir une bande…</option><option value="999,am">999 kHz • Ondes moyennes</option><option value="6070,am">6070 kHz • 49 m</option><option value="9570,am">9570 kHz • 31 m</option><option value="14200,usb">14200 kHz • Radioamateurs 20 m</option><option value="7100,lsb">7100 kHz • Radioamateurs 40 m</option></select></label>
+<section class="discovery">
+<h2>Stations</h2>
+<label>SERVEUR DE RECHERCHE<input id="discoverServer" type="text" placeholder="https://…" autocapitalize="off" autocorrect="off"></label>
+<label>CODE DU SERVEUR<input id="discoverToken" type="password" autocomplete="off"></label>
+<div class="row dual discovery-actions"><button id="findStations" type="button">Chercher sur le Web</button><button id="findSpots" type="button">Balises WSPR</button></div>
+<p id="discoverStatus" role="status"></p><ul id="stationList"></ul>
+</section>
+</main><script src="kiwi.js"></script><script src="native.js"></script><script src="spectrum.js"></script><script src="ui.js"></script><script src="discovery.js"></script></body></html>
