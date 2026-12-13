@@ -69,3 +69,8 @@ input[type=text]{background:#f5f9ff}
 #stationList a{color:#e4f4ff;margin-right:8px}
 #stationList p{margin:3px 0 6px}
 input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;background:#f5f9ff;border:1px solid #6f91b7;border-radius:5px}
+.install-link{display:inline-block;border-radius:5px;padding:12px 14px;background:#e6eef8;color:#10294a;font-weight:bold;text-decoration:none}
+#recordControls{margin-top:6px}
+#recordControls button{height:38px;font-size:13px;margin-right:4px}
+#recordControls button:disabled{opacity:.65}
+#recordStatus{margin:4px 0 0;font-size:12px}

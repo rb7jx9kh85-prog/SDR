@@ -73,6 +73,11 @@ input[type=text]{background:#f5f9ff}
 #stationList a{color:#e4f4ff;margin-right:8px}
 #stationList p{margin:3px 0 6px}
 input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;background:#f5f9ff;border:1px solid #6f91b7;border-radius:5px}
+.install-link{display:inline-block;border-radius:5px;padding:12px 14px;background:#e6eef8;color:#10294a;font-weight:bold;text-decoration:none}
+#recordControls{margin-top:6px}
+#recordControls button{height:38px;font-size:13px;margin-right:4px}
+#recordControls button:disabled{opacity:.65}
+#recordStatus{margin:4px 0 0;font-size:12px}
 </style></head>
 <body><main class="cabinet" role="main">
 <header><span class="lamp" id="lamp"></span><span class="brand">RADIO MINUIT</span><span class="mark">RX–06</span></header>
@@ -97,13 +102,16 @@ input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;backgro
 <label id="customRow" hidden>ADRESSE KIWI PUBLIQUE<input id="custom" type="text" placeholder="hôte:8073" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
 <div class="row action"><button id="play" type="button">▶ ÉCOUTER</button><label for="volume">VOLUME <input id="volume" type="range" min="0" max="100" value="65"></label></div>
 <div class="waterfall"><canvas id="cascade" width="256" height="73" aria-label="Cascade des signaux autour de la fréquence"></canvas><div id="cascadeStatus">Cascade à l’écoute</div></div>
+<div id="recordControls" hidden>
+<button id="record" type="button" disabled>● Enregistrer</button>
+<button id="shareRecording" type="button" hidden>Partager le WAV</button>
+<p id="recordStatus" aria-live="polite"></p>
+</div>
 <p id="status" role="status" aria-live="polite">Prêt. Appuie sur Écouter.</p>
 
 <label>PRÉSÉLECTION<select id="preset"><option value="">Choisir une bande…</option><option value="999,am">999 kHz • Ondes moyennes</option><option value="6070,am">6070 kHz • 49 m</option><option value="9570,am">9570 kHz • 31 m</option><option value="14200,usb">14200 kHz • Radioamateurs 20 m</option><option value="7100,lsb">7100 kHz • Radioamateurs 40 m</option></select></label>
 <section class="discovery">
 <h2>Stations</h2>
-<label>SERVEUR DE RECHERCHE<input id="discoverServer" type="text" placeholder="https://…" autocapitalize="off" autocorrect="off"></label>
-<label>CODE DU SERVEUR<input id="discoverToken" type="password" autocomplete="off"></label>
 <div class="row dual discovery-actions"><button id="findStations" type="button">Chercher sur le Web</button><button id="findSpots" type="button">Balises WSPR</button></div>
 <p id="discoverStatus" role="status"></p><ul id="stationList"></ul>
 </section>
@@ -229,6 +237,10 @@ input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;backgro
       return JSON.stringify(batch);
     },
     event: function (event) {
+      if (event.id === 0 && event.type === 'recording' && window.RadioMinuitRecording) {
+        window.RadioMinuitRecording(event);
+        return;
+      }
       var socket = sockets[event.id];
       if (!socket || event.id !== socket.id) return;
       if (event.type === 'open') socket.readyState = 1;
@@ -236,12 +248,14 @@ input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;backgro
       var callback = socket['on' + event.type];
       if (callback) callback(event);
     },
+    shareRecording: function () { command(0, 'shareRecording', null); },
     socket: function (url) {
       var socket = {
         id: ++nextId,
         readyState: 0,
         send: function (message) { command(this.id, 'send', message); },
         rate: function (rate) { command(this.id, 'rate', rate); },
+        record: function () { command(this.id, 'record', null); },
         volume: function (volume) { command(this.id, 'volume', volume); },
         close: function () {
           this.readyState = 3;
@@ -368,6 +382,17 @@ input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;backgro
     if(native)return native.socket(endpoint);
     var connection=new WebSocket(endpoint);connection.binaryType='arraybuffer';return connection;
   }
+  var record=el('record'), share=el('shareRecording'), recordStatus=el('recordStatus');
+  el('recordControls').hidden=!native;
+  if(native){
+    record.onclick=function(){if(socket&&lastPacket)socket.record();};
+    share.onclick=function(){native.shareRecording();};
+    window.RadioMinuitRecording=function(event){
+      record.textContent=event.active?'■ Terminer le WAV':'● Enregistrer';
+      share.hidden=event.active||!event.saved;
+      recordStatus.textContent=event.status;
+    };
+  }
   var spectrum=window.RadioSpectrum && new RadioSpectrum(el('cascade'),el('cascadeStatus'),makeSocket);
   var hz=Kiwi.frequency(recalled('frequency'))||6070, rate=12000;
   var ac=null, player=null, gain=null, wake=null, socket=null, session=null, timeout=null, watchdog=null, last=0, lastPacket=0;
@@ -415,6 +440,7 @@ input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;backgro
   function stop(why){
     var old=socket;socket=null;session=null;clearInterval(wake);clearTimeout(timeout);clearInterval(watchdog);
     if(old){old.onopen=old.onmessage=old.onaudio=old.onerror=old.onclose=null;try{old.close();}catch(e){}}
+    record.disabled=true;
     if(spectrum)spectrum.stop();
     mixer.reset();el('lamp').className='lamp';el('signal').textContent='— dBm';el('meter').style.width='0%';button.textContent='▶ ÉCOUTER';
     if(why)say(why);
@@ -442,7 +468,7 @@ input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;backgro
         if(socket!==ws)return;
         if(!native)mixer.write(p.samples);
         var now=new Date().getTime();
-        if(!lastPacket){if(spectrum)spectrum.start(url,timestamp,hz);clearTimeout(timeout);el('lamp').className='lamp on';say('En direct.');}
+        if(!lastPacket){record.disabled=!native;if(spectrum)spectrum.start(url,timestamp,hz);clearTimeout(timeout);el('lamp').className='lamp on';say('En direct.');}
         lastPacket=now;
         if(now-last>=160){el('signal').textContent=Math.round(p.rssi)+' dBm';el('meter').style.width=Math.min(100,Math.max(0,(p.rssi+120)*1.2))+'%';last=now;}
       }
@@ -478,12 +504,11 @@ input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;backgro
 </script><script>
 (function () {
   'use strict';
-  var server = document.getElementById('discoverServer');
-  var token = document.getElementById('discoverToken');
   var status = document.getElementById('discoverStatus');
   var list = document.getElementById('stationList');
+  var override = list.getAttribute('data-api-origin');
+  var target = override === null ? 'https://minuit-sdr.vercel.app' : override;
   var pending;
-  try { server.value = localStorage.getItem('radio-discovery') || ''; } catch (error) {}
 
   function append(parent, tag, text) {
     var node = document.createElement(tag);
@@ -491,22 +516,26 @@ input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;backgro
     parent.appendChild(node);
     return node;
   }
+
   function link(parent, label, url) {
     append(parent, 'a', label).href = url;
   }
+
   function display(row, kind) {
     var khz = Kiwi.frequency(row.khz);
     if (khz === null) return;
     var item = append(list, 'li', '');
     append(item, 'strong', String(row.name || 'Station') + ' · ' + row.khz + ' kHz');
     append(item, 'p', row.detail || '');
-    var tune = append(item, 'button', 'Accorder');
-    tune.type = 'button';
-    tune.onclick = function () {
-      var mode = document.getElementById('mode');
-      if (/^(am|usb|lsb|cw)$/.test(row.mode)) mode.value = row.mode;
-      window.RadioMinuitTune(kind === 'wspr' ? Math.max(0.1, khz - 1.5) : khz);
-    };
+    if (window.RadioMinuitTune) {
+      var tune = append(item, 'button', 'Accorder');
+      tune.type = 'button';
+      tune.onclick = function () {
+        var mode = document.getElementById('mode');
+        if (/^(am|usb|lsb|cw)$/.test(row.mode)) mode.value = row.mode;
+        window.RadioMinuitTune(kind === 'wspr' ? Math.max(0.1, khz - 1.5) : khz);
+      };
+    }
     if (/^https:\/\//i.test(row.source || '')) link(item, 'Source', row.source);
     if (typeof row.lat === 'number' && Math.abs(row.lat) <= 90 &&
         typeof row.lon === 'number' && Math.abs(row.lon) <= 180) {
@@ -514,59 +543,39 @@ input[type=password]{height:44px;width:100%;margin-top:3px;padding:0 8px;backgro
         'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(row.lat + ',' + row.lon));
     }
   }
-  function wsprQuery(frequency) {
-    var low = Math.max(0, Math.floor((frequency - 500) * 1000));
-    var high = Math.floor((frequency + 500) * 1000);
-    return 'SELECT tx_sign,tx_loc,tx_lat,tx_lon,frequency,time,rx_sign,snr FROM wspr.rx ' +
-      'WHERE time>=now()-INTERVAL 30 MINUTE AND frequency BETWEEN ' + low + ' AND ' + high +
-      ' ORDER BY time DESC LIMIT 1 BY tx_sign LIMIT 12 FORMAT JSON';
-  }
-  function spotRecord(spot) {
-    return {name:spot.tx_sign, khz:Number(spot.frequency)/1000, mode:'usb', source:'https://wspr.live/',
-      detail:'Reçue à ' + spot.time + ' UTC par ' + spot.rx_sign + ' (' + spot.snr +
-        ' dB). Locator : ' + (spot.tx_loc || 'inconnu') + '.',
-      lat:spot.tx_loc ? spot.tx_lat : null, lon:spot.tx_loc ? spot.tx_lon : null};
-  }
+
   function search(kind) {
-    var base = server.value.replace(/^\s+|\s+$/g, '').replace(/\/+$/, '');
-    var direct = kind === 'wspr' && !base;
-    if (!direct && !/^https?:\/\/[a-z0-9.-]+(?::\d{1,5})?(?:\/[a-z0-9_/-]*)?$/i.test(base)) {
-      status.textContent = 'Entre l’adresse de ton serveur de recherche.';
+    var frequency = Kiwi.frequency(document.getElementById('freq').value);
+    if (frequency === null) {
+      status.textContent = 'Entre une fréquence valide.';
       return;
     }
-    var frequency = Kiwi.frequency(document.getElementById('freq').value);
-    if (frequency === null) { status.textContent = 'Entre une fréquence valide.'; return; }
-    try { localStorage.setItem('radio-discovery', base); } catch (error) {}
     if (pending) pending.abort();
     list.innerHTML = '';
-    status.textContent = kind === 'wspr' ? 'Recherche des réceptions WSPR…' : 'Recherche des horaires publiés…';
+    status.textContent = kind === 'wspr' ? 'Recherche des balises…' : 'Recherche des stations…';
     var request = pending = new XMLHttpRequest();
-    var url = direct ? 'https://db1.wspr.live/?' + 'query=' + encodeURIComponent(wsprQuery(frequency)) :
-      base + '/api/discover?kind=' + kind + '&freq=' + frequency;
-    request.open('GET', url, true);
+    var bucket = Math.max(0.1, Math.round(frequency / 500) * 500);
+    request.open('GET', target + '/api/stations?kind=' + kind + '&freq=' + bucket, true);
     request.timeout = 55000;
-    if (!direct && token.value) request.setRequestHeader('X-Radio-Token', token.value);
     request.onload = function () {
       if (pending !== request) return;
       try {
         var response = JSON.parse(request.responseText);
         if (response.error) { status.textContent = response.error; return; }
-        var rows = direct ? response.data.map(spotRecord) : response.stations;
-        for (var i = 0; i < rows.length; i++) display(rows[i], kind);
+        for (var i = 0; i < response.stations.length; i++) display(response.stations[i], kind);
         status.textContent = list.children.length ?
-          (kind === 'wspr' ? 'Balises signalées dans les 30 dernières minutes.' : 'Correspondances possibles d’après les sources.') :
-          'Aucun résultat proche de cette fréquence.';
+          (kind === 'wspr' ? 'Réceptions signalées dans les 30 dernières minutes.' : 'Correspondances possibles d’après les sources.') :
+          'Aucun résultat pour cette bande.';
       } catch (error) {
         status.textContent = 'Réponse du serveur illisible.';
       }
     };
     request.onerror = request.ontimeout = function () {
-      if (pending === request) status.textContent = direct
-        ? 'WSPR.live injoignable. Essaie via ton serveur de recherche.'
-        : 'Serveur de recherche injoignable.';
+      if (pending === request) status.textContent = 'Recherche indisponible. Réessaie dans un instant.';
     };
     request.send();
   }
+
   document.getElementById('findStations').onclick = function () { search('web'); };
   document.getElementById('findSpots').onclick = function () { search('wspr'); };
 }());

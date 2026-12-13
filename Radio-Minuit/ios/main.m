@@ -13,6 +13,7 @@
 @property (nonatomic, strong) NSNumber *waterfallSession;
 @property (nonatomic) BOOL drainScheduled;
 @property (nonatomic) BOOL audioActive;
+@property (nonatomic, strong) NSURL *lastRecording;
 @property (nonatomic) CFTimeInterval lastMeterUpdate;
 - (void)stopForBackground;
 @end
@@ -80,7 +81,22 @@
     self.waterfallSession = nil;
 }
 
+- (void)recordState:(NSString *)status {
+    [self emit:@"recording" fields:@{
+        @"active": @(self.audio.isRecording), @"saved": @(self.lastRecording != nil),
+        @"status": status
+    } session:@0];
+}
+
+- (void)finishRecording {
+    if (!self.audio.isRecording) return;
+    NSURL *recording = [self.audio finishRecording];
+    if (recording) self.lastRecording = recording;
+    [self recordState:recording ? @"Enregistré en WAV." : @"Aucun WAV n’a été enregistré."];
+}
+
 - (void)closeReceiver {
+    [self finishRecording];
     [self closeWaterfall];
     self.socket.delegate = nil;
     [self.socket close];
@@ -145,7 +161,12 @@
         NSString *name = entry[@"name"];
         id value = entry[@"value"];
         if (![session isKindOfClass:[NSNumber class]] || ![name isKindOfClass:[NSString class]]) continue;
-        if ([name isEqualToString:@"open"] && [value isKindOfClass:[NSString class]]) {
+        if ([session isEqualToNumber:@0] && [name isEqualToString:@"shareRecording"]) {
+            if (self.lastRecording && !self.presentedViewController) {
+                UIActivityViewController *share = [[UIActivityViewController alloc] initWithActivityItems:@[self.lastRecording] applicationActivities:nil];
+                [self presentViewController:share animated:YES completion:nil];
+            }
+        } else if ([name isEqualToString:@"open"] && [value isKindOfClass:[NSString class]]) {
             [self openReceiver:value session:session];
         } else if ([self.waterfallSession isEqualToNumber:session]) {
             if ([name isEqualToString:@"close"]) [self closeWaterfall];
@@ -159,11 +180,15 @@
             } else if ([name isEqualToString:@"send"] && [value isKindOfClass:[NSString class]] &&
                        [value hasPrefix:@"SET "] && self.socket.readyState == SR_OPEN) {
                 [self.socket send:value];
+            } else if ([name isEqualToString:@"record"]) {
+                if (self.audio.isRecording) [self finishRecording];
+                else [self recordState:[self.audio startRecording] ? @"Enregistrement en cours…" : @"Enregistrement impossible."];
             } else if ([name isEqualToString:@"volume"] && [value isKindOfClass:[NSNumber class]]) {
                 self.audio.volume = MIN(1.0f, MAX(0.0f, [value floatValue]));
             } else if ([name isEqualToString:@"rate"] && [value isKindOfClass:[NSNumber class]]) {
                 double rate = [value doubleValue];
                 if (rate < 4000 || rate > 48000) continue;
+                [self finishRecording];
                 if (!self.audioActive) {
                     AVAudioSession *audioSession = [AVAudioSession sharedInstance];
                     self.audioActive = [audioSession setCategory:AVAudioSessionCategoryPlayback error:NULL] &&
@@ -219,7 +244,10 @@
     }
     double rssi;
     BOOL error = NO;
-    if ([self.audio playPacket:message rssi:&rssi error:&error]) {
+    BOOL recording = self.audio.isRecording;
+    BOOL playing = [self.audio playPacket:message rssi:&rssi error:&error];
+    if (recording && !self.audio.isRecording) [self recordState:@"Écriture WAV interrompue."];
+    if (playing) {
         CFTimeInterval now = CFAbsoluteTimeGetCurrent();
         if (now - self.lastMeterUpdate >= .16) {
             self.lastMeterUpdate = now;

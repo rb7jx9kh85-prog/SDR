@@ -11,6 +11,17 @@
     if(native)return native.socket(endpoint);
     var connection=new WebSocket(endpoint);connection.binaryType='arraybuffer';return connection;
   }
+  var record=el('record'), share=el('shareRecording'), recordStatus=el('recordStatus');
+  el('recordControls').hidden=!native;
+  if(native){
+    record.onclick=function(){if(socket&&lastPacket)socket.record();};
+    share.onclick=function(){native.shareRecording();};
+    window.RadioMinuitRecording=function(event){
+      record.textContent=event.active?'■ Terminer le WAV':'● Enregistrer';
+      share.hidden=event.active||!event.saved;
+      recordStatus.textContent=event.status;
+    };
+  }
   var spectrum=window.RadioSpectrum && new RadioSpectrum(el('cascade'),el('cascadeStatus'),makeSocket);
   var hz=Kiwi.frequency(recalled('frequency'))||6070, rate=12000;
   var ac=null, player=null, gain=null, wake=null, socket=null, session=null, timeout=null, watchdog=null, last=0, lastPacket=0;
@@ -58,6 +69,7 @@
   function stop(why){
     var old=socket;socket=null;session=null;clearInterval(wake);clearTimeout(timeout);clearInterval(watchdog);
     if(old){old.onopen=old.onmessage=old.onaudio=old.onerror=old.onclose=null;try{old.close();}catch(e){}}
+    record.disabled=true;
     if(spectrum)spectrum.stop();
     mixer.reset();el('lamp').className='lamp';el('signal').textContent='— dBm';el('meter').style.width='0%';button.textContent='▶ ÉCOUTER';
     if(why)say(why);
@@ -85,7 +97,7 @@
         if(socket!==ws)return;
         if(!native)mixer.write(p.samples);
         var now=new Date().getTime();
-        if(!lastPacket){if(spectrum)spectrum.start(url,timestamp,hz);clearTimeout(timeout);el('lamp').className='lamp on';say('En direct.');}
+        if(!lastPacket){record.disabled=!native;if(spectrum)spectrum.start(url,timestamp,hz);clearTimeout(timeout);el('lamp').className='lamp on';say('En direct.');}
         lastPacket=now;
         if(now-last>=160){el('signal').textContent=Math.round(p.rssi)+' dBm';el('meter').style.width=Math.min(100,Math.max(0,(p.rssi+120)*1.2))+'%';last=now;}
       }

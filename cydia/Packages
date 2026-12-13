@@ -1,14 +1,14 @@
 Package: ch.radiominuit.legacy
 Name: Radio Minuit
-Version: 0.3.0
+Version: 0.4.0
 Architecture: iphoneos-arm
 Maintainer: Radio Minuit
 Section: Applications
 Depends: firmware (>= 6.0)
-Description: KiwiSDR radio with waterfall and station discovery.
-Filename: ./debs/ch.radiominuit.legacy_0.3.0_iphoneos-arm.deb
-Size: 85472
-MD5sum: 941f016be6baae36310fcf5a608f1c6d
-SHA1: ffe113e56f9e7c62d6268da088c17b92fd72cb57
-SHA256: 29994cdd1231e3fee342613f35daf828d1bc6293a63f17aa15f6f80843b957f1
+Description: KiwiSDR radio with station search and WAV recording.
+Filename: ./debs/ch.radiominuit.legacy_0.4.0_iphoneos-arm.deb
+Size: 89524
+MD5sum: 3e03e3e0f3fea49d25e9aa76a0991e64
+SHA1: a6e740d3f90ddd16a98579ffbd0f79380da9f1e1
+SHA256: 003b10418693a0430a1f9db3972de340d18b99229f579799e4fbfcb6abe9deba
 

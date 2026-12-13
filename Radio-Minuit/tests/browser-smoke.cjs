@@ -10,13 +10,14 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const types={'/':'text/html','/radio.css':'text/css','/kiwi.js':'text/javascript','/ui.js':'text/javascript','/native.js':'text/javascript','/spectrum.js':'text/javascript','/discovery.js':'text/javascript'};
 const commands=[];const opened=[];const sockets=new Set();let closed=0;
 const server=http.createServer((req,res)=>{
- if(req.url.startsWith('/api/discover?')){
+ if(req.url.startsWith('/api/stations?')){
   res.setHeader('Content-Type','application/json');
   return res.end(JSON.stringify({stations:[{name:'Station test',khz:7110,mode:'usb',lat:46.2,lon:6.1,source:'https://wspr.live/'}]}));
  }
  const type=types[req.url];if(!type){res.writeHead(404);return res.end();}
  res.writeHead(200,{'Content-Type':type+'; charset=utf-8'});
- res.end(readFileSync(join(__dirname,'..','web',req.url==='/'?'index.html':req.url.slice(1))));
+ const file=readFileSync(join(__dirname,'..','web',req.url==='/'?'index.html':req.url.slice(1)),'utf8');
+ res.end(req.url==='/'?file.replace('id="stationList"','id="stationList" data-api-origin=""'):file);
 });
 function frame(data,opcode=2){
  const b=Buffer.from(data);return Buffer.concat([b.length<126?Buffer.from([128|opcode,b.length]):Buffer.from([128|opcode,126,b.length>>8,b.length&255]),b]);
@@ -106,8 +107,7 @@ server.on('upgrade',(req,s)=>{
   assert.equal(await js("document.getElementById('dial').textContent"),'14200.00 kHz');
   assert.equal(await js("document.getElementById('play').click();document.getElementById('status').textContent"),'Écoute arrêtée.');
   await waitFor(()=>closed===3&&sockets.size===0);
-  await js(`document.getElementById('discoverServer').value=${JSON.stringify(url)};
-  document.getElementById('findSpots').click();`);
+  await js("document.getElementById('findSpots').click()");
   await waitFor(async()=>await js("document.querySelectorAll('#stationList li').length===1"));
   assert.equal(await js("document.querySelector('#stationList a[href*=google]').href"),
     'https://www.google.com/maps/search/?api=1&query=46.2%2C6.1');
