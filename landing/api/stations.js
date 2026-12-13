@@ -20,7 +20,8 @@ async function findWebStations(center) {
   if (!key) throw new Error('La recherche Web n’est pas configurée.');
   const prompt = [
     `Utilise la recherche Web pour trouver des émissions ondes courtes et balises publiques à ±500 kHz de ${center} kHz.`,
-    'Cherche des horaires publiés et récents. Donne des correspondances possibles, jamais une identification certaine.',
+    'Consulte les grilles de radiodiffusion (ShortwaveSchedule, EiBi, HFCC ou le diffuseur). Inclue des horaires publiés même si l’émission ne passe pas à l’instant précis.',
+    'Donne des correspondances possibles, jamais une identification certaine.',
     'Distingue horaires publiés et observations datées. Inclue les heures UTC si elles figurent dans la source.',
     'Réponds en JSON {stations:[{name,khz,mode,detail,source,lat,lon}]} avec au plus huit résultats.',
     'mode vaut am, usb, lsb ou cw. detail est en français. source est l’URL exacte du document consulté.',
@@ -59,16 +60,33 @@ async function findWebStations(center) {
   }
   const start = text.indexOf('{'), end = text.lastIndexOf('}');
   const records = JSON.parse(text.slice(start, end + 1)).stations;
+  const verified = new Map(Array.from(urls).map(url => [sourceKey(url), url]).filter(([key]) => key));
+  console.info('Station search', center, 'candidates', records.length, 'search URLs', verified.size);
   return records.filter(row =>
     row && typeof row.khz === 'number' && row.khz >= 0.1 && row.khz <= 30000 &&
     Math.abs(row.khz - center) <= 500 && typeof row.source === 'string' &&
-    row.source.startsWith('https://') && urls.has(row.source)
+    verified.has(sourceKey(row.source))
   ).slice(0, 8).map(row => ({
     name: String(row.name || 'Station').slice(0, 100), khz: row.khz,
     mode: ['am', 'usb', 'lsb', 'cw'].includes(row.mode) ? row.mode : 'am',
-    detail: String(row.detail || '').slice(0, 380), source: row.source,
+    detail: String(row.detail || '').slice(0, 380), source: verified.get(sourceKey(row.source)),
     ...location(row.lat, row.lon)
   }));
+}
+
+function sourceKey(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    url.hash = '';
+    for (const key of [...url.searchParams.keys()]) {
+      if (key.startsWith('utm_')) url.searchParams.delete(key);
+    }
+    url.searchParams.sort();
+    return url.toString().replace(/\/$/, '');
+  } catch {
+    return null;
+  }
 }
 
 function location(lat, lon) {
