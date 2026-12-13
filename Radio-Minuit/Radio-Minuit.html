@@ -1,0 +1,350 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Radio Minuit</title><style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#201a16;color:#f3e6cc;font:14px Helvetica,Arial,sans-serif}
+body{padding:6px}
+[hidden]{display:none!important}
+.cabinet{
+  display:block;max-width:410px;margin:auto;padding:10px;
+  border:1px solid #80614a;border-radius:10px;background:#3e2921;
+  background:-webkit-repeating-linear-gradient(5deg,#3e2921,#402a21 3px,#462d23 4px,#3b271f 8px);
+  -webkit-box-shadow:inset 0 0 10px #241a15,0 3px 8px #14100e;
+  box-shadow:inset 0 0 10px #241a15,0 3px 8px #14100e;
+}
+header{margin:0 0 8px;color:#e8d2ab;line-height:27px;text-shadow:0 1px #251710}
+.brand{font:bold 17px Georgia,serif;letter-spacing:2px}
+.mark{float:right;color:#ddc29c;font:11px/27px Menlo,monospace;letter-spacing:1px}
+.lamp{display:inline-block;width:8px;height:8px;margin:0 8px 2px 2px;border-radius:50%;background:#50352a;border:1px solid #b29776}
+.lamp.on{background:#f9bb60;box-shadow:0 0 8px #efab43}
+.display{
+  border:2px solid #a9885e;border-radius:5px;padding:9px 11px 8px;
+  background:#1e2119;background:-webkit-linear-gradient(top,#1c1e17,#2c2d20);
+  color:#f7d492;-webkit-box-shadow:inset 0 2px 8px #0d110b,0 1px #1d160f;
+  box-shadow:inset 0 2px 8px #0d110b,0 1px #1d160f;
+}
+.displaytop{overflow:hidden;color:#e2c498;font:bold 10px Menlo,monospace;letter-spacing:1px}
+.displaytop span+span{float:right}
+#dial{margin:5px 0 7px;font:bold 34px/1 Menlo,monospace;text-shadow:0 1px 6px #946c33;white-space:nowrap}
+#dial small{font-size:12px}
+.meter{height:6px;background:#594932;border-radius:1px;margin-bottom:6px;overflow:hidden}
+#meter{height:6px;width:0%;background:#ebbc72}
+label{display:block;margin:7px 0 0;font:bold 10px Helvetica,Arial,sans-serif;letter-spacing:1px;color:#f1dfc3}
+button,select,input{color:#30231b;font:16px Helvetica,Arial,sans-serif;margin:0}
+button,select,input[type=text]{
+  height:44px;border:1px solid #987d58;border-radius:5px;background:#ebd5b1;
+  background:-webkit-linear-gradient(top,#f4e7cf,#d9bc91);
+  box-shadow:inset 0 1px #fff0d7,0 1px 2px #251912;
+}
+button{padding:0 10px;font-weight:bold;cursor:pointer}
+button:active{background:#c9a67b}
+:focus{outline:2px solid #f2c984;outline-offset:1px}
+select,input[type=text]{margin-top:3px;width:100%;padding:0 8px}
+input[type=text]{background:#f7ead3}
+.row{display:table;table-layout:fixed;width:100%}
+.tune{margin-top:8px}
+.tune>button,.tune>form{display:table-cell;vertical-align:middle}
+.tune>button{width:44px;font-size:22px}
+.tune>form{width:auto;position:relative;padding:0 4px}
+.tune>form input{margin:0;padding-right:49px;font:bold 17px Menlo,monospace}
+.tune>form button{position:absolute;right:4px;top:0;width:44px;border-radius:0 5px 5px 0;font-size:12px}
+.dual>label{display:table-cell;width:50%;padding:7px 3px 0 0}
+.dual>label+label{padding-right:0;padding-left:3px}
+.action{margin-top:8px}
+.action>button,.action>label{display:table-cell;vertical-align:middle}
+.action>button{width:145px;background:#d6af76;background:-webkit-linear-gradient(top,#eacc9b,#c39b64);font-size:13px}
+.action>label{padding-left:12px}
+.action input{width:100%;display:block;margin:4px 0 0;accent-color:#d9b17b}
+#status{min-height:30px;margin:8px 0 0;color:#f6e8d1;line-height:1.25}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style></head>
+<body><main class="cabinet" role="main">
+<header><span class="lamp" id="lamp"></span><span class="brand">RADIO MINUIT</span><span class="mark">RX–06</span></header>
+<div class="display">
+<div class="displaytop"><span>RÉCEPTEUR DISTANT</span><span id="modeLabel">AM</span></div>
+<div id="dial">6070.00 <small>kHz</small></div>
+<div class="meter" aria-hidden="true"><div id="meter"></div></div>
+<div class="displaytop"><span id="signal">— dBm</span><span>HF / 0–30 MHz</span></div>
+</div>
+<div class="row tune"><button type="button" id="down" aria-label="Fréquence moins">−</button><form id="tuneForm"><label class="sr" for="freq">Fréquence, en kHz ou MHz</label><input id="freq" type="text" value="6070" inputmode="decimal" autocomplete="off"><button type="submit" aria-label="Appliquer la fréquence">OK</button></form><button type="button" id="up" aria-label="Fréquence plus">+</button></div>
+<div class="row dual">
+<label>MODE<select id="mode"><option value="am">AM</option><option value="usb">USB</option><option value="lsb">LSB</option><option value="cw">CW</option></select></label>
+<label>PAS<select id="step"><option value="0.1">0,1 kHz</option><option value="1" selected>1 kHz</option><option value="5">5 kHz</option><option value="10">10 kHz</option><option value="100">100 kHz</option></select></label>
+</div>
+<label>PRÉSÉLECTION<select id="preset"><option value="">Choisir une bande…</option><option value="999,am">999 kHz • Ondes moyennes</option><option value="6070,am">6070 kHz • 49 m</option><option value="9570,am">9570 kHz • 31 m</option><option value="14200,usb">14200 kHz • Radioamateurs 20 m</option><option value="7100,lsb">7100 kHz • Radioamateurs 40 m</option></select></label>
+<label>RÉCEPTEUR KIWI<select id="receiver">
+<option value="http://fenuradio-kiwi2.ddns.net:8074">Suisse • Kefikon</option>
+<option value="http://kiwisdr.k1ra.us:8073">États-Unis • Warrenton</option>
+<option value="http://va6ok.ddns.net:8073">Canada • Alberta</option>
+<option value="http://jp1odj.proxy.kiwisdr.com:8073">Japon • Saitama</option>
+<option value="http://22337.proxy.kiwisdr.com:8073">Nouvelle-Zélande • Auckland</option>
+<option value="custom">Adresse perso…</option></select></label>
+<label id="customRow" hidden>ADRESSE KIWI PUBLIQUE<input id="custom" type="text" placeholder="hôte:8073" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+<div class="row action"><button id="play" type="button">▶ ÉCOUTER</button><label for="volume">VOLUME <input id="volume" type="range" min="0" max="100" value="65"></label></div>
+<p id="status" role="status" aria-live="polite">Prêt. Appuie sur Écouter.</p>
+
+</main><script>
+/* Radio Minuit – standalone KiwiSDR audio client. ES5 for iOS 6. */
+(function(root){
+  'use strict';
+  var modes={am:[-4900,4900],usb:[300,2700],lsb:[-2700,-300],cw:[300,900]};
+  function frequency(s){
+    var m=String(s).replace(',', '.').match(/^\s*(\d+(?:\.\d+)?)\s*(mhz|khz)?\s*$/i);
+    if(!m) return null;
+    var n=Number(m[1])*(m[2]&&m[2].toLowerCase()==='mhz'?1000:1);
+    return n>=0.1&&n<=30000?Math.round(n*100)/100:null;
+  }
+  function receiver(s){
+    var m=String(s).replace(/^\s+|\s+$/g,'').match(/^(?:(http|https|ws|wss):\/\/)?([a-z0-9.-]+)(?::(\d{1,5}))?(\/[a-z0-9_\/-]*)?$/i);
+    if(!m||m[2].indexOf('..')!==-1||m[2].charAt(0)==='.'||m[2].charAt(m[2].length-1)==='.')return null;
+    var p=m[3]?Number(m[3]):null;
+    if(p!==null&&(p<1||p>65535))return null;
+    var scheme=(m[1]||'ws').toLowerCase();
+    var path=(m[4]||'').replace(/\/+$/,'');
+    return (scheme==='https'||scheme==='wss'?'wss':'ws')+'://'+m[2]+(p!==null?':'+p:(m[1]?'':':8073'))+path;
+  }
+  function tune(freq, mode){
+    if(!Object.prototype.hasOwnProperty.call(modes,mode)||frequency(freq)===null)return null;
+    return 'SET mod='+mode+' low_cut='+modes[mode][0]+' high_cut='+modes[mode][1]+' freq='+Number(freq).toFixed(2);
+  }
+  function pcm(bytes){
+    if(bytes.length<12||bytes[0]!==83||bytes[1]!==78||bytes[2]!==68||(bytes[3]&24)||((bytes.length-10)%2))return null;
+    var v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+    var out=new Float32Array((bytes.length-10)/2),i;
+    for(i=0;i<out.length;i++)out[i]=v.getInt16(10+i*2,Boolean(bytes[3]&128))/32768;
+    return {samples:out,rssi:v.getUint16(8,false)*0.1-127};
+  }
+  function Mixer(){
+    this.q=new Float32Array(32768);
+    this.reset();
+  }
+  Mixer.prototype.reset=function(){
+    this.get=0;this.put=0;this.n=0;this.phase=0;this.play=false;
+  };
+  Mixer.prototype.write=function(samples){
+    var i;
+    if(this.n+samples.length>this.q.length)this.reset();
+    for(i=0;i<samples.length&&this.n<this.q.length;i++){
+      this.q[this.put]=samples[i];this.put=(this.put+1)%this.q.length;this.n++;
+    }
+  };
+  Mixer.prototype.render=function(out, inputRate, outputRate){
+    var ratio=inputRate/outputRate,i,k,advance;
+    if(!this.play&&this.n>=inputRate*0.22)this.play=true;
+    for(i=0;i<out.length;i++){
+      if(!this.play||this.n<2){out[i]=0;this.play=false;this.phase=0;continue;}
+      k=(this.get+1)%this.q.length;
+      out[i]=this.q[this.get]*(1-this.phase)+this.q[k]*this.phase;
+      this.phase+=ratio;advance=Math.min(this.n,Math.floor(this.phase));
+      this.phase-=advance;this.get=(this.get+advance)%this.q.length;this.n-=advance;
+    }
+  };
+  function Session(socket, cb){
+    this.socket=socket;this.cb=cb;this.ready=false;
+  }
+  Session.prototype.send=function(x){if(this.socket.readyState===1)this.socket.send(x);};
+  Session.prototype.open=function(){this.send('SET auth t=kiwi p=');};
+  Session.prototype.keep=function(){this.send('SET keepalive');};
+  Session.prototype.adjust=function(khz,mode){var s=tune(khz,mode);if(this.ready&&s)this.send(s);};
+  Session.prototype.read=function(raw){
+    var b=typeof raw==='string'?null:new Uint8Array(raw),s='',i,m,x;
+    if(!b)s=raw;
+    else if(b[0]===77&&b[1]===83&&b[2]===71){
+      for(i=0;i<b.length&&i<32768;i++)s+=String.fromCharCode(b[i]);
+    }else if(b[0]===83&&b[1]===78&&b[2]===68){
+      x=pcm(b); if(x&&this.ready)this.cb.audio(x);return;
+    }
+    if(s.substr(0,3)!=='MSG')return;
+    if(/\btoo_busy=/.test(s))return this.cb.fail('Récepteur complet. Essaie un autre.');
+    if(/\bbadp=[1-9]/.test(s))return this.cb.fail('Accès indisponible ou protégé.');
+    if(/\b(?:down|redirect)=/.test(s))return this.cb.fail('Récepteur indisponible. Essaie un autre.');
+    m=s.match(/\baudio_rate=(\d+)/);
+    if(m)this.send('SET AR OK in='+m[1]+' out='+this.cb.outputRate());
+    m=s.match(/\bsample_rate=([0-9.]+)/);
+    if(m&&Number(m[1])>=4000&&Number(m[1])<=48000){
+      this.cb.rate(Number(m[1]));
+      if(!this.ready){
+        this.ready=true;
+        this.send('SET ident_user=Radio%20Minuit');
+        this.send('SET compression=0');
+        this.send('SET agc=1 hang=0 thresh=-100 slope=6 decay=1000 manGain=50');
+        this.adjust(this.cb.freq(),this.cb.mode());
+        this.keep();
+      }
+    }
+  };
+  var api={frequency:frequency,receiver:receiver,tune:tune,pcm:pcm,Mixer:Mixer,Session:Session};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else root.Kiwi=api;
+}(this));
+</script><script>
+/* UIWebView adapter. The Kiwi handshake stays in kiwi.js; PCM stays native. */
+(function () {
+  'use strict';
+  if (location.protocol !== 'file:' || location.hash !== '#ios') return;
+
+  var queue = [], nextId = 0, wakeup = 0, current = null, pending = false;
+  var bridge = document.createElement('iframe');
+  bridge.hidden = true;
+  document.body.appendChild(bridge);
+
+  function command(id, name, value) {
+    queue.push({ id: id, name: name, value: value });
+    if (!pending) {
+      pending = true;
+      // Return to the event loop before requesting a UIWebView delegate callback.
+      setTimeout(function () { bridge.src = 'radiominuit://commands/' + (++wakeup); }, 0);
+    }
+  }
+
+  window.RadioMinuitNative = {
+    drain: function () {
+      var batch = queue;
+      queue = [];
+      pending = false;
+      return JSON.stringify(batch);
+    },
+    event: function (event) {
+      var socket = current;
+      if (!socket || event.id !== socket.id) return;
+      if (event.type === 'open') socket.readyState = 1;
+      if (event.type === 'error' || event.type === 'close') socket.readyState = 3;
+      var callback = socket['on' + event.type];
+      if (callback) callback(event);
+    },
+    socket: function (url) {
+      var socket = {
+        id: ++nextId,
+        readyState: 0,
+        send: function (message) { command(this.id, 'send', message); },
+        rate: function (rate) { command(this.id, 'rate', rate); },
+        volume: function (volume) { command(this.id, 'volume', volume); },
+        close: function () {
+          this.readyState = 3;
+          if (current === this) current = null;
+          command(this.id, 'close', null);
+        }
+      };
+      current = socket;
+      command(socket.id, 'open', url);
+      return socket;
+    }
+  };
+}());
+</script><script>
+(function(){
+  'use strict';
+  function el(id){return document.getElementById(id);}
+  function say(s){el('status').textContent=s;}
+  function remember(k,v){try{window.localStorage.setItem('radio-'+k,v);}catch(e){}}
+  function recalled(k){try{return window.localStorage.getItem('radio-'+k);}catch(e){return null;}}
+  var dial=el('dial'), freq=el('freq'), mode=el('mode'), receiver=el('receiver');
+  var custom=el('custom'), button=el('play'), mixer=new Kiwi.Mixer();
+  var native=window.RadioMinuitNative;
+  var hz=Kiwi.frequency(recalled('frequency'))||6070, rate=12000;
+  var ac=null, player=null, gain=null, wake=null, socket=null, session=null, timeout=null, watchdog=null, last=0, lastPacket=0;
+  function allowed(select,value){
+    var j;for(j=0;j<select.options.length;j++)if(select.options[j].value===value)return value;
+    return select.options[0].value;
+  }
+  mode.value=allowed(mode,recalled('mode'));
+  receiver.value=allowed(receiver,recalled('receiver'));
+  custom.value=recalled('custom')||'';
+  el('customRow').hidden=receiver.value!=='custom';
+  function show(){
+    freq.value=String(hz);
+    dial.firstChild.nodeValue=hz.toFixed(2)+' ';
+    el('modeLabel').textContent=mode.options[mode.selectedIndex].text;
+  }
+  function setFrequency(input){
+    var n=Kiwi.frequency(input);
+    if(n===null){say('Saisis une fréquence entre 0,1 et 30 000 kHz, ex. 6,07 MHz.');return false;}
+    hz=n;show();remember('frequency',hz);remember('mode',mode.value);
+    if(session)session.adjust(hz,mode.value);
+    if(document.activeElement===freq)freq.blur();
+    return true;
+  }
+  function engine(){
+    if(!ac){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)throw new Error('Audio Web indisponible.');
+      ac=new AC();
+      var make=ac.createScriptProcessor||ac.createJavaScriptNode;
+      if(!make)throw new Error('Audio Web indisponible.');
+      player=make.call(ac,2048,1,1);
+      gain=(ac.createGain||ac.createGainNode).call(ac);
+      player.onaudioprocess=function(e){mixer.render(e.outputBuffer.getChannelData(0),rate,ac.sampleRate);};
+      player.connect(gain);gain.connect(ac.destination);
+    }
+    if(ac.resume){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}
+    var silent=ac.createBufferSource();
+    silent.buffer=ac.createBuffer(1,128,ac.sampleRate);
+    silent.connect(gain);
+    (silent.start||silent.noteOn).call(silent,0);
+    gain.gain.value=Number(el('volume').value)/100;
+  }
+  function stop(why){
+    var old=socket;socket=null;session=null;clearInterval(wake);clearTimeout(timeout);clearInterval(watchdog);
+    if(old){old.onopen=old.onmessage=old.onaudio=old.onerror=old.onclose=null;try{old.close();}catch(e){}}
+    mixer.reset();el('lamp').className='lamp';el('signal').textContent='— dBm';el('meter').style.width='0%';button.textContent='▶ ÉCOUTER';
+    if(why)say(why);
+  }
+  function connect(){
+    if(socket){stop('Écoute arrêtée.');return;}
+    if(!setFrequency(freq.value))return;
+    var url=Kiwi.receiver(receiver.value==='custom'?custom.value:receiver.value);
+    if(!url){say('Entre une adresse Kiwi valide, avec son port.');return;}
+    if(!native&&!window.WebSocket){say('WebSocket indisponible sur cet appareil.');return;}
+    try{if(!native)engine();}catch(e){say('Lecture audio non prise en charge.');return;}
+    var ws;
+    try{
+      var endpoint=url+'/'+new Date().getTime()+'/SND';
+      ws=native?native.socket(endpoint):new WebSocket(endpoint);
+      if(!native)ws.binaryType='arraybuffer';
+      else ws.volume(Number(el('volume').value)/100);
+    }
+    catch(e){say('Connexion impossible. Vérifie l’adresse ou choisis un autre Kiwi.');return;}
+    socket=ws;lastPacket=0;last=0;button.textContent='■ STOP';say('Connexion au récepteur…');
+    var s=new Kiwi.Session(ws,{
+      rate:function(n){rate=n;if(native)ws.rate(n);else mixer.reset();},
+      outputRate:function(){return native?44100:ac.sampleRate;},
+      freq:function(){return hz;},mode:function(){return mode.value;},
+      fail:function(msg){if(socket===ws)stop(msg);},
+      audio:function(p){
+        if(socket!==ws)return;
+        if(!native)mixer.write(p.samples);
+        var now=new Date().getTime();
+        if(!lastPacket){clearTimeout(timeout);el('lamp').className='lamp on';say('En direct.');}
+        lastPacket=now;
+        if(now-last>=160){el('signal').textContent=Math.round(p.rssi)+' dBm';el('meter').style.width=Math.min(100,Math.max(0,(p.rssi+120)*1.2))+'%';last=now;}
+      }
+    });
+    session=s;
+    ws.onopen=function(){if(socket===ws){s.open();wake=setInterval(function(){s.keep();},5000);}};
+    ws.onmessage=function(e){if(socket===ws)s.read(e.data);};
+    if(native)ws.onaudio=function(p){if(socket===ws&&s.ready)s.cb.audio(p);};
+    ws.onerror=function(e){if(socket===ws)stop(e.message||'Connexion impossible. Récepteur hors ligne, complet ou TLS incompatible.');};
+    ws.onclose=function(){if(socket===ws)stop('Le récepteur a fermé la connexion.');};
+    timeout=setTimeout(function(){if(socket===ws)stop('Pas d’audio. Essaie un autre récepteur.');},12000);
+    watchdog=setInterval(function(){if(socket===ws&&lastPacket&&new Date().getTime()-lastPacket>10000)stop('Flux interrompu. Appuie sur Écouter pour réessayer.');},4000);
+  }
+  el('tuneForm').onsubmit=function(e){e.preventDefault();setFrequency(freq.value);};
+  el('up').onclick=function(){setFrequency(Math.min(30000,hz+Number(el('step').value)).toFixed(2));};
+  el('down').onclick=function(){setFrequency(Math.max(0.1,hz-Number(el('step').value)).toFixed(2));};
+  mode.onchange=function(){setFrequency(hz);};
+  receiver.onchange=function(){
+    if(socket)stop('Nouveau récepteur sélectionné. Appuie sur Écouter.');
+    el('customRow').hidden=receiver.value!=='custom';remember('receiver',receiver.value);
+  };
+  custom.onchange=function(){remember('custom',custom.value);};
+  el('preset').onchange=function(){
+    var v=this.value.split(',');if(v.length!==2)return;mode.value=v[1];setFrequency(v[0]);this.selectedIndex=0;
+  };
+  el('volume').oninput=el('volume').onchange=function(){var level=Number(this.value)/100;if(native&&socket)socket.volume(level);if(gain)gain.gain.value=level;};
+  button.onclick=connect;
+  window.addEventListener('pagehide',function(){stop();},false);
+  window.RadioMinuitStop=function(){stop('Écoute arrêtée.');};
+  show();
+}());
+</script></body></html>

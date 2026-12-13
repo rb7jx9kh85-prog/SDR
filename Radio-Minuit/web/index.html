@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Radio Minuit</title><link rel="stylesheet" href="radio.css"></head>
+<body><main class="cabinet" role="main">
+<header><span class="lamp" id="lamp"></span><span class="brand">RADIO MINUIT</span><span class="mark">RX–06</span></header>
+<div class="display">
+<div class="displaytop"><span>RÉCEPTEUR DISTANT</span><span id="modeLabel">AM</span></div>
+<div id="dial">6070.00 <small>kHz</small></div>
+<div class="meter" aria-hidden="true"><div id="meter"></div></div>
+<div class="displaytop"><span id="signal">— dBm</span><span>HF / 0–30 MHz</span></div>
+</div>
+<div class="row tune"><button type="button" id="down" aria-label="Fréquence moins">−</button><form id="tuneForm"><label class="sr" for="freq">Fréquence, en kHz ou MHz</label><input id="freq" type="text" value="6070" inputmode="decimal" autocomplete="off"><button type="submit" aria-label="Appliquer la fréquence">OK</button></form><button type="button" id="up" aria-label="Fréquence plus">+</button></div>
+<div class="row dual">
+<label>MODE<select id="mode"><option value="am">AM</option><option value="usb">USB</option><option value="lsb">LSB</option><option value="cw">CW</option></select></label>
+<label>PAS<select id="step"><option value="0.1">0,1 kHz</option><option value="1" selected>1 kHz</option><option value="5">5 kHz</option><option value="10">10 kHz</option><option value="100">100 kHz</option></select></label>
+</div>
+<label>PRÉSÉLECTION<select id="preset"><option value="">Choisir une bande…</option><option value="999,am">999 kHz • Ondes moyennes</option><option value="6070,am">6070 kHz • 49 m</option><option value="9570,am">9570 kHz • 31 m</option><option value="14200,usb">14200 kHz • Radioamateurs 20 m</option><option value="7100,lsb">7100 kHz • Radioamateurs 40 m</option></select></label>
+<label>RÉCEPTEUR KIWI<select id="receiver">
+<option value="http://fenuradio-kiwi2.ddns.net:8074">Suisse • Kefikon</option>
+<option value="http://kiwisdr.k1ra.us:8073">États-Unis • Warrenton</option>
+<option value="http://va6ok.ddns.net:8073">Canada • Alberta</option>
+<option value="http://jp1odj.proxy.kiwisdr.com:8073">Japon • Saitama</option>
+<option value="http://22337.proxy.kiwisdr.com:8073">Nouvelle-Zélande • Auckland</option>
+<option value="custom">Adresse perso…</option></select></label>
+<label id="customRow" hidden>ADRESSE KIWI PUBLIQUE<input id="custom" type="text" placeholder="hôte:8073" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+<div class="row action"><button id="play" type="button">▶ ÉCOUTER</button><label for="volume">VOLUME <input id="volume" type="range" min="0" max="100" value="65"></label></div>
+<p id="status" role="status" aria-live="polite">Prêt. Appuie sur Écouter.</p>
+
+</main><script src="kiwi.js"></script><script src="native.js"></script><script src="ui.js"></script></body></html>
