@@ -9,7 +9,7 @@ L’IPA contient un exécutable ARMv7 avec une version minimale iOS 6.0 et une p
 Dans **Sources → Modifier → Ajouter**, entre cette adresse :
 
 ```text
-https://raw.githubusercontent.com/rb7jx9kh85-prog/SDR/main/cydia/
+https://minuit-sdr.vercel.app/
 ```
 
 Cherche **Radio Minuit**. L’installation depuis cette source et sa compatibilité TLS restent à vérifier sur un iPhone 4S sous iOS 6.1.3.
