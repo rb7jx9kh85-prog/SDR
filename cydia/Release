@@ -1,0 +1,18 @@
+Origin: Radio Minuit
+Label: Radio Minuit
+Suite: stable
+Version: 0.2
+Architectures: iphoneos-arm
+Description: Radio Minuit pour iOS 6
+MD5Sum:
+ 724e8f7e7cd5df62f2842bfde3d16d5a 466 Packages
+ 8257eb3d12f2a30b716425fce493bb06 383 Packages.bz2
+ 9a05f39e68be0e5c28c4c7ea6f79bc02 344 Packages.gz
+SHA1:
+ cf1fed3cad6057d7ad16a64c9b107374c90c38b2 466 Packages
+ 08243585d9d1b0e04485349003cf4683de26f970 383 Packages.bz2
+ 25d41db858b0544617924efef030c6ea9c7daec8 344 Packages.gz
+SHA256:
+ 49d112bd63af42bbacca2a7b420ee30d8e21965548d7be52fb66d512e1ba7f7d 466 Packages
+ 4f3ea834376a7686333b5d44ed287eadebc3407ef7a9debf1c8c27efd2e51683 383 Packages.bz2
+ 8bdc2bb20e9b77a321ec3b6d3c0deec22f2978e2ef235b2b344a101a1ee06fbf 344 Packages.gz
